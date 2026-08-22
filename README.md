@@ -57,6 +57,22 @@ docker compose up --build
 
 The included frontend remains a static site and can be served separately as described below.
 
+### Pull the published GHCR image
+
+Every push to `master` or `main` publishes the backend image to GitHub Container Registry. Version tags are also published when a Git tag matching `v*.*.*` is pushed.
+
+```bash
+docker pull ghcr.io/kavix/becs31213-springboot-employee-crud:latest
+
+docker run --rm -p 8080:8080 \
+  -e DB_URL='jdbc:mysql://host.docker.internal:3306/crud_db?serverTimezone=UTC' \
+  -e DB_USERNAME='root' \
+  -e DB_PASSWORD='your-password' \
+  ghcr.io/kavix/becs31213-springboot-employee-crud:latest
+```
+
+Available tags include `latest` on the default branch, the branch or release tag name, and an immutable `sha-<commit>` tag. The package page is available at [GHCR](https://github.com/kavix/becs31213-springboot-employee-crud/pkgs/container/becs31213-springboot-employee-crud).
+
 ### 3. Start the frontend
 
 In a second terminal, serve the static frontend over HTTP:
