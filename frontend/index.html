@@ -1,45 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Employee Management</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage employee records with a simple, responsive CRUD dashboard.">
+    <title>Employee Directory | Employee CRUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-<h1>Employee Management System</h1>
-<div class="form-container">
-<h2>Add/Update Employee</h2>
-<form id="employeeForm">
-<input type="hidden" id="employeeId">
-<label for="firstName">First Name:</label>
-<input type="text" id="firstName" required>
-<label for="lastName">Last Name:</label>
-<input type="text" id="lastName" required>
-<label for="email">Email:</label>
-<input type="text" id="email" required>
-<button type="submit">Save Employee</button>
-</form>
-</div>
-<div class="employee-list">
-<h2>Employee List</h2>
-<table id="employeeTable">
-<thead>
-<tr>
-<th>ID</th>
-<th>First Name</th>
-<th>Last Name</th>
-<th>Email</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody>
-<!-- Employee rows will be added here dynamically -->
-</tbody>
-</table>
-</div>
-</div>
-<script src="script.js"></script>
+    <main class="app-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">EMPLOYEE CRUD</p>
+                <h1>Employee directory</h1>
+                <p class="hero-copy">Keep your team records accurate, organized, and easy to manage.</p>
+            </div>
+            <div class="hero-mark" aria-hidden="true">ED</div>
+        </header>
+
+        <section class="content-grid" aria-label="Employee management">
+            <article class="card form-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="section-kicker" id="formKicker">NEW RECORD</p>
+                        <h2 id="formTitle">Add an employee</h2>
+                    </div>
+                    <span class="form-icon" aria-hidden="true">+</span>
+                </div>
+
+                <form id="employeeForm" novalidate>
+                    <input type="hidden" id="employeeId">
+                    <div class="field-group">
+                        <label for="firstName">First name</label>
+                        <input type="text" id="firstName" name="firstName" autocomplete="given-name" maxlength="80" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" name="lastName" autocomplete="family-name" maxlength="80" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="email">Work email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button button-primary" type="submit" id="saveButton">Save employee</button>
+                        <button class="button button-secondary hidden" type="button" id="cancelButton">Cancel</button>
+                    </div>
+                </form>
+                <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+            </article>
+
+            <article class="card directory-card">
+                <div class="card-heading directory-heading">
+                    <div>
+                        <p class="section-kicker">DIRECTORY</p>
+                        <h2>All employees <span class="count-badge" id="employeeCount">0</span></h2>
+                    </div>
+                    <button class="button button-secondary refresh-button" type="button" id="refreshButton">Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <caption class="sr-only">Employee directory</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Employee</th>
+                                <th scope="col">Email</th>
+                                <th scope="col" class="actions-column">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody"></tbody>
+                    </table>
+                    <div class="table-state" id="tableState" role="status" aria-live="polite">
+                        Loading employees…
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <span>Employee CRUD</span>
+            <span>REST API · v1</span>
+        </footer>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
